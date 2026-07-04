@@ -44,23 +44,19 @@ LangGraph manages state across all agents. When behavioral triggers occur — a 
 
 ## Process Flow
 
-User inputs life goal
-↓
-Consent & profile collection (DPDP-compliant)
-↓
-Planner Agent → decomposes goal into milestones
-↓
-[Finance Agent] [Risk Agent] [Opportunity Agent] [Banking Agent]
-run in parallel against user profile and goal context
-↓
-Roadmap assembled and returned to user
-↓
-Parallel Future Simulation Engine
-generates 3 alternate paths with projected outcomes
-↓
-User views unified dashboard: timeline + agent insights + simulation
-↓
-Adaptation loop: triggered by behavioral/financial changes over time
+1. **Input:** User inputs their life goal.
+2. **Consent:** Profile collection (DPDP-compliant).
+3. **Planning:** Planner Agent decomposes the goal into milestones.
+4. **Agent Execution:** The following agents run in parallel against the user profile and goal context:
+   * Finance Agent
+   * Risk Agent
+   * Opportunity Agent
+   * Banking Agent
+5. **Output:** Roadmap assembled and returned to the user.
+6. **Simulation:** Parallel Future Simulation Engine generates 3 alternate paths with projected outcomes.
+7. **Dashboard:** User views a unified dashboard combining the timeline, agent insights, and simulations.
+8. **Adaptation:** Adaptation loop triggered by behavioral or financial changes over time.
+
 ---
 
 ## Tech Stack
@@ -93,26 +89,32 @@ Adaptation loop: triggered by behavioral/financial changes over time
 
 ## Project Structure
 
+## Project Structure
+
+```text
 sbi-lifeos/
-├── frontend/               # Next.js application
+├── frontend/                     # Next.js application
 │   └── app/
-│       ├── page.tsx                  # Screen 1: Goal Input
-│       ├── dashboard/page.tsx        # Screen 2: Agent Dashboard
-│       ├── roadmap/page.tsx          # Screen 3: Roadmap Timeline
-│       └── simulation/page.tsx       # Screen 4: Parallel Future Simulation
-├── backend/                # FastAPI application
-│   ├── main.py                       # API routes
-│   ├── agents.py                     # Agent pipeline + Claude API integration
-│   ├── simulation.py                 # Parallel Future Simulation Engine
+│       ├── page.tsx              # Screen 1: Goal Input
+│       ├── dashboard/page.tsx    # Screen 2: Agent Dashboard
+│       ├── roadmap/page.tsx      # Screen 3: Roadmap Timeline
+│       └── simulation/page.tsx   # Screen 4: Parallel Future Simulation
+├── backend/                      # FastAPI application
+│   ├── main.py                   # API routes
+│   ├── agents.py                 # Agent pipeline + Claude API integration
+│   ├── simulation.py             # Parallel Future Simulation Engine
 │   └── requirements.txt
-├── agents/                 # Individual agent modules (in progress)
+├── agents/                       # Individual agent modules (in progress)
 │   ├── planner_agent.py
 │   ├── finance_agent.py
 │   ├── risk_agent.py
 │   ├── opportunity_agent.py
 │   └── banking_agent.py
 └── docs/
-└── architecture.md               # Detailed architecture notes
+    └── architecture.md           # Detailed architecture notes
+```
+
+
 
 ---
 
